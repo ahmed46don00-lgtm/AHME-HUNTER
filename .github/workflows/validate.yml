@@ -1,0 +1,25 @@
+name: Validate game code
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: node --check src/game.js
+      - name: Verify required game files
+        run: |
+          test -s index.html
+          test -s src/style.css
+          test -s src/game.js
+          test -s assets/favicon.svg
