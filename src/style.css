@@ -70,3 +70,31 @@ html[dir="rtl"] .controls{direction:rtl}
 html[dir="rtl"] .language-picker{direction:rtl}
 
 @media(max-height:700px){.overlay{align-items:start;padding:10px}.panel{padding:12px 16px}.hero-emblem{font-size:32px;margin:2px 0}.panel h2{font-size:27px}.panel p{margin-bottom:8px}.launch-features{margin:7px 0}.panel-stats{margin-bottom:8px}.world-picker{margin-bottom:9px}}
+
+/* PREMIUM EDITION — refined arcade cabinet, ambient lighting and responsive polish */
+body{position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% -18%,#4569b2 0,#1a2d5b 38%,#0a122b 82%);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.28;background-image:radial-gradient(circle at 12% 18%,#a9d8ff 0 1px,transparent 1.8px),radial-gradient(circle at 78% 34%,#ffe28a 0 1px,transparent 1.8px),radial-gradient(circle at 42% 76%,#a9d8ff 0 1px,transparent 1.8px);background-size:173px 151px,227px 193px,251px 211px}
+.app{padding-top:clamp(14px,2.8vw,28px)}
+.brand-icon{position:relative;overflow:hidden;border:1px solid #fff4b8;box-shadow:0 7px 24px #ffbf4050,inset 0 1px #fff9}
+.brand strong{font-size:15px;text-shadow:0 2px 12px #8fbaff40}
+.top-tag{backdrop-filter:blur(10px);border-color:#90aee65a;box-shadow:inset 0 1px #ffffff12}
+.game-shell{position:relative;border-color:#91a9df8c;background:linear-gradient(145deg,#2a4279eF,#111f43f5);box-shadow:0 26px 75px #020817a8,0 0 0 1px #d8e6ff0b,inset 0 1px #ffffff25}
+.game-shell::before{content:"";position:absolute;top:0;left:13%;right:13%;height:1px;background:linear-gradient(90deg,transparent,#d8e7ffb0,#ffe18a,transparent)}
+.stat{min-width:0;background:linear-gradient(145deg,#142750,#0c1735);border-color:#49639b;box-shadow:inset 0 1px #ffffff0c,0 3px 10px #02081720;transition:border-color .2s,transform .2s}
+.stat:hover{border-color:#9bbcff;transform:translateY(-1px)}
+.stat b{font-variant-numeric:tabular-nums;text-shadow:0 0 14px #9fc5ff24}
+.stage{border-color:#8da8dc;box-shadow:0 10px 30px #0208175c,inset 0 1px #ffffff30}
+.game-footer{color:#c2d2f2}
+.sound-btn{border-color:#718cbd;background:linear-gradient(180deg,#3a568a,#253d6c);box-shadow:inset 0 1px #ffffff20}
+.icon-btn{box-shadow:inset 0 1px #ffffff20,0 4px 12px #02081735}
+.controls{padding:14px 18px;border:1px solid #536b9d55;border-radius:16px;background:linear-gradient(145deg,#263d6d66,#101d3b55);box-shadow:inset 0 1px #ffffff0a}
+.about{padding:17px 20px;border:1px solid #536b9d45;border-radius:16px;background:#15264a55}
+.about h2{letter-spacing:2px}
+button,select{-webkit-tap-highlight-color:transparent}
+button:focus-visible,select:focus-visible{outline:3px solid #ffe889;outline-offset:3px}
+.primary{position:relative;overflow:hidden}
+.primary::after{content:"";position:absolute;top:-80%;left:-35%;width:25%;height:260%;transform:rotate(24deg);background:#ffffff45;transition:left .45s ease}
+.primary:hover::after{left:120%}
+@media(min-width:1000px){.app{width:min(1080px,94vw)}.game-shell{padding:14px}.stage{border-radius:15px}}
+@media(max-width:600px){.controls{padding:12px 9px;border-radius:13px}.about{padding:13px 12px}.stat{border-radius:9px}.stat-icon{font-size:12px}.game-shell{box-shadow:0 14px 38px #02081780,inset 0 1px #ffffff20}}
+@media(prefers-reduced-motion:reduce){.stat,.primary::after{transition:none!important}}
