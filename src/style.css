@@ -56,3 +56,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .stage:fullscreen canvas{width:100%;height:100%;object-fit:contain}
 @media(max-width:600px){.world-progress{padding:0 3px 9px}.progress-caption{font-size:7px}.progress-track{height:6px}}
 @media(prefers-reduced-motion:reduce){.progress-track span,.icon-btn,.sound-btn,.mobile-controls button{transition:none}}
+
+.language-picker{display:flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid #536a9d;border-radius:12px;background:#0e1a3b;color:#d9e5ff}
+.language-picker select{max-width:88px;border:0;outline:0;background:transparent;color:#fff;font:800 10px Nunito,system-ui,sans-serif}
+.language-picker option{background:#14254b;color:#fff}
+html[dir="rtl"] .app{text-align:initial}
+html[dir="rtl"] .intro,html[dir="rtl"] .about,html[dir="rtl"] .panel{text-align:center}
+html[dir="rtl"] .controls{direction:rtl}
+@media(max-width:600px){.top-actions{gap:5px}.language-picker{padding:5px}.language-picker select{max-width:72px;font-size:9px}}
