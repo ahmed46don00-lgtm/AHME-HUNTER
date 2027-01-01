@@ -8,18 +8,20 @@ Open `index.html` in a modern browser. There is no build step or dependency inst
 ## Controls
 - Move: Arrow keys or A / D
 - Jump: Space, Up Arrow or W (hold briefly for a higher jump)
+- Dash: Shift (or the on-screen DASH button)
 - Pause / resume: P or the Pause button
 - Restart: R
 - Mobile: use the on-screen left, right and jump buttons
 - Fullscreen: use the fullscreen button
 
 ## Current game features
-- Four handcrafted worlds: Sunny Hills, Crystal Caves, Sky Kingdom and Neon City
+- Eight themed worlds: Sunny Hills, Crystal Caves, Sky Kingdom, Neon City, Volcano Run, Frozen Frontier, Ancient Temple and Starfall Galaxy
 - English and Urdu interface toggle with saved language preference, including translated world names and right-to-left layout
 - Responsive canvas playfield and mobile touch controls
 - Time-scaled movement, jump buffering and coyote-time forgiveness
 - Clear boss objectives, hit feedback, victory rewards and a final flag goal
-- Coins, moving enemies, stomp attacks, collectible power-ups and three escalating boss battles with health bars
+- Coins, moving enemies, stomp attacks, shield/speed/magnet power-ups and escalating boss battles with health bars
+- Dash burst, coin-combo scoring and persistent achievement unlocks with on-screen celebration toasts
 - Three hearts, live coin counter, total points, world progress and campaign timer
 - Pause/resume, restart, fullscreen and sound toggle (including keyboard shortcuts)
 - Best score, unlocked-world progress and sound preference saved locally on the player's device
