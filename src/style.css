@@ -41,3 +41,18 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @keyframes dot-pulse{0%,100%{opacity:1;box-shadow:0 0 12px #59efb4}50%{opacity:.55;box-shadow:0 0 3px #59efb4}}
 @media(max-width:600px){.overlay{padding:10px}.panel{padding:17px 13px;border-radius:19px}.hero-emblem{width:52px;height:52px;font-size:27px;margin-bottom:7px}.panel h2{font-size:29px}.panel p{font-size:11px;margin-bottom:11px}.launch-features{gap:4px;margin-bottom:9px}.launch-features span{font-size:7px;padding:6px}.panel-stats{margin-bottom:9px}.world-picker{font-size:8px;margin-bottom:12px}.primary{min-width:180px;padding:12px 20px}}
 @media(prefers-reduced-motion:reduce){.panel,.hero-emblem,.live-dot{animation:none!important}}
+
+
+/* Final polish: clear progress feedback, tactile controls and resilient layouts. */
+.world-progress{padding:0 4px 12px}
+.progress-caption{display:flex;justify-content:space-between;align-items:center;margin:0 2px 6px;color:#9eb2df;font-size:8px;font-weight:1000;letter-spacing:1.5px}
+.progress-caption b{color:#ffe17a;font-size:10px;letter-spacing:.5px}
+.progress-track{height:7px;overflow:hidden;border:1px solid #50689b;border-radius:20px;background:#0b1735;box-shadow:inset 0 1px 3px #020817}
+.progress-track span{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#56e6b2,#a6f47e 58%,#ffe17a);box-shadow:0 0 12px #71e9b6;transition:width .18s ease-out}
+.icon-btn,.sound-btn,.mobile-controls button{transition:transform .15s ease,filter .15s ease,border-color .15s ease}
+.icon-btn:hover,.sound-btn:hover,.mobile-controls button:hover{filter:brightness(1.18);border-color:#a9c5ff}
+.icon-btn:active,.sound-btn:active,.mobile-controls button:active{transform:translateY(2px)}
+.stage:fullscreen{width:100vw;height:100vh;border:0;border-radius:0;background:#101b3b;display:grid;place-items:center}
+.stage:fullscreen canvas{width:100%;height:100%;object-fit:contain}
+@media(max-width:600px){.world-progress{padding:0 3px 9px}.progress-caption{font-size:7px}.progress-track{height:6px}}
+@media(prefers-reduced-motion:reduce){.progress-track span,.icon-btn,.sound-btn,.mobile-controls button{transition:none}}
