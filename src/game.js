@@ -2,6 +2,26 @@
 "use strict";
 const canvas=document.getElementById("game"),ctx=canvas.getContext("2d"),$=id=>document.getElementById(id),W=canvas.width,H=canvas.height;
 const keys=new Set(),touch=new Set(),SAVE_KEY="ahmeHunterAdventure_v2";
+const LANGUAGE_KEY="ahmeHunterLanguage";
+const translations={
+en:{coins:"COINS",points:"POINTS",health:"HEALTH",world:"WORLD",time:"TIME",worldProgress:"WORLD PROGRESS",pause:"Ⅱ PAUSE",keyboard:"⌨ KEYBOARD",move:"Move: A / D or ← →",jump:"Jump: W / ↑ / SPACE",pauseRestart:"Pause: P · Restart: R",chooseWorld:"Choose an unlocked world before starting.",touch:"📱 TOUCH SCREEN",touchButtons:"Use the on-screen buttons.",jumpTip:"Tip: hold jump for a higher leap.",howToPlay:"HOW TO PLAY",howToCopy:"Explore each world, collect every coin you can, bounce on monster heads and grab glowing power-ups. Reach the flag to unlock the next world. Your best score is saved on this device.",adventure:"★ ADVENTURE MODE",play:"PLAY NOW",tip:"◈ TIP: Jump on monsters to defeat them!",choose:"CHOOSE YOUR WORLD"},
+ur:{coins:"سکے",points:"پوائنٹس",health:"صحت",world:"دنیا",time:"وقت",worldProgress:"دنیا میں پیش رفت",pause:"Ⅱ توقف",keyboard:"⌨ کی بورڈ",move:"چلیں: A / D یا ← →",jump:"چھلانگ: W / ↑ / SPACE",pauseRestart:"توقف: P · دوبارہ شروع: R",chooseWorld:"شروع کرنے سے پہلے کھلی ہوئی دنیا منتخب کریں۔",touch:"📱 ٹچ اسکرین",touchButtons:"اسکرین کے بٹن استعمال کریں۔",jumpTip:"زیادہ اونچی چھلانگ کے لیے بٹن دبائے رکھیں۔",howToPlay:"کھیلنے کا طریقہ",howToCopy:"ہر دنیا میں جائیں، سکے جمع کریں، دشمنوں کے سر پر چھلانگ لگائیں اور طاقت کے روشن تحفے حاصل کریں۔ اگلی دنیا کھولنے کے لیے سنہری جھنڈے تک پہنچیں۔ آپ کا بہترین اسکور اسی ڈیوائس میں محفوظ ہوگا۔",adventure:"★ مہم جوئی",play:"کھیلیں",tip:"◈ مشورہ: دشمنوں کو شکست دینے کے لیے ان کے سر پر چھلانگ لگائیں!",choose:"اپنی دنیا منتخب کریں"}
+};
+let language="en";
+try{language=localStorage.getItem(LANGUAGE_KEY)==="ur"?"ur":"en"}catch(e){}
+function applyLanguage(next=language){
+language=next==="ur"?"ur":"en";
+try{localStorage.setItem(LANGUAGE_KEY,language)}catch(e){}
+const t=translations[language];
+document.documentElement.lang=language;
+document.documentElement.dir=language==="ur"?"rtl":"ltr";
+document.querySelectorAll("[data-i18n]").forEach(node=>{const key=node.dataset.i18n;if(t[key])node.textContent=t[key]});
+$("language-select").value=language;
+$("play").textContent=world&&world.won&&!world.lost&&world.level<levels.length-1?(language==="ur"?"اگلی دنیا":"NEXT WORLD"):t.play;
+$("sound").textContent=audioOn?(language==="ur"?"🔊 آواز آن":"🔊 SOUND ON"):(language==="ur"?"🔇 آواز بند":"🔇 SOUND OFF");
+$("tip").textContent=t.tip;
+}
+
 const levels=[
 {name:"Sunny Hills",length:2700,sky:["#65c8ff","#e9fbff"],ground:"#40bd69",coins:[[250,340],[460,265],[520,420],[735,340],[940,275],[990,420],[1230,340],[1435,265],[1460,420],[1690,335],[1930,265],[1990,420],[2225,345],[2300,420],[570,420],[1050,420],[1540,420],[2040,420]],platforms:[[0,470,590],[650,470,390],[1110,470,390],[1580,470,420],[2070,470,630],[210,375,135],[420,300,135],[700,375,130],[900,310,140],[1190,375,135],[1390,300,140],[1650,370,145],[1880,300,135],[2180,380,150]],enemies:[[460,270,425,535],[930,280,900,1000],[1420,270,1395,1490],[1900,270,1885,1970]],power:[[820,425,"shield"],[1740,330,"speed"]]},
 {name:"Crystal Caves",length:2820,sky:["#554d9b","#b6d9ff"],ground:"#46b6a3",coins:[[180,420],[300,340],[500,260],[690,410],[850,320],[1020,250],[1190,410],[1370,330],[1540,250],[1720,410],[1900,320],[2070,250],[2260,410],[2440,330],[2600,410],[580,420],[1110,420],[1640,420],[2180,420],[2700,420]],platforms:[[0,470,520],[590,470,430],[1080,470,390],[1530,470,430],[2030,470,790],[140,375,130],[390,300,135],[700,365,140],[930,290,135],[1170,370,130],[1410,300,135],[1660,370,140],[1900,290,140],[2170,370,140],[2430,300,145],[2640,370,120]],enemies:[[410,265,390,490],[950,255,930,1030],[1430,265,1410,1500],[1920,255,1900,2010],[2450,265,2430,2530]],power:[[760,320,"shield"],[1800,325,"speed"],[2510,255,"shield"]]},
@@ -20,7 +40,7 @@ function buildLevel(n){const d=levels[n];$("tip").textContent="◈ TIP: Jump on 
 function reset(startLevel=0){startLevel=clamp(Number(startLevel)||0,0,unlockedBest-1);world={score:0,health:3,level:0,time:0,unlocked:unlockedBest,won:false,lost:false,totalTime:0};buildLevel(startLevel);started=true;paused=false;setPauseButton()}
 function updateHud(){$("score").textContent=world.levelCoins+" / "+coins.length;$("points").textContent=world.score.toLocaleString();$("health").textContent="❤".repeat(world.health)+"♡".repeat(3-world.health);$("level").textContent=(world.level+1)+" / "+levels.length;$("timer").textContent=fmt(world.totalTime||world.time);$("best-score").textContent=best;const pct=Math.round(clamp((player?.x||0)/Math.max(1,world.length||1)*100,0,100));const bar=$("world-progress"),label=$("progress-label"),track=bar?.parentElement;if(bar)bar.style.width=pct+"%";if(label)label.textContent=pct+"%";if(track)track.setAttribute("aria-valuenow",String(pct))}
 function setPauseButton(){$("pause").disabled=!started||world.won||world.lost;$("pause").textContent=paused?"▶ RESUME":"Ⅱ PAUSE"}
-function showPanel(title,copy,button){$("panel-title").textContent=title;$("panel-copy").textContent=copy;$("play").textContent=button;$("overlay").classList.remove("hidden")}
+function showPanel(title,copy,button){if(language==="ur"){const titles={"PAUSED":"توقف","WORLD CLEARED!":"دنیا مکمل!","TRY AGAIN, HERO!":"دوبارہ کوشش کریں!","ALL WORLDS CONQUERED!":"تمام دنیائیں فتح!","Ready, Hero?":"تیار ہیں؟"};title=titles[title]||title;const copies={"Take a breather, hero. Your progress is safe.":"آرام کریں، آپ کی پیش رفت محفوظ ہے۔","Great work! Bonus points awarded. Ready for ":"زبردست! اضافی پوائنٹس ملے۔ اگلی دنیا کے لیے تیار؟","Collect the coins, stomp the monsters and reach the golden flag. You have three worlds to conquer!":"سکے جمع کریں، دشمنوں کو شکست دیں اور سنہری جھنڈے تک پہنچیں۔ آپ کو تین دنیائیں فتح کرنی ہیں!"};copy=copies[copy]||copy;button=button==="RESUME"?"واپس کھیلیں":button==="PLAY AGAIN"?"دوبارہ کھیلیں":button==="NEXT WORLD"?"اگلی دنیا":button} $("panel-title").textContent=title;$("panel-copy").textContent=copy;$("play").textContent=button;$("overlay").classList.remove("hidden") }
 function finish(win){world.won=win;world.lost=!win;paused=false;if(world.score>best){best=world.score;save()}updateHud();setPauseButton();showPanel(win?"ALL WORLDS CONQUERED!":"TRY AGAIN, HERO!",win?"You saved the Sky Kingdom! Final score: "+world.score+". Time: "+fmt(world.totalTime):"Your adventure is not over. Keep practising and try again!","PLAY AGAIN");beep(win?850:130,.35,win?"triangle":"sawtooth")}
 function levelComplete(){world.score+=world.levelCoins*5;world.unlocked=Math.max(world.unlocked,world.level+2);unlockedBest=Math.max(unlockedBest,world.unlocked);save();refreshWorldPicker();if(world.level===levels.length-1){finish(true);return}world.won=true;paused=false;updateHud();setPauseButton();showPanel("WORLD CLEARED!","Great work! Bonus points awarded. Ready for "+levels[world.level+1].name+"?","NEXT WORLD");beep(780,.25,"triangle")}
 function begin(){reset(Number($("world-select").value||0));$("overlay").classList.add("hidden");$("pause").disabled=false;last=performance.now();beep(600,.08)}
@@ -28,7 +48,8 @@ function refreshWorldPicker(){const select=$("world-select");if(!select)return;c
 $("play").addEventListener("click",()=>{if(world&&world.won&&!world.lost&&world.level<levels.length-1){buildLevel(world.level+1);world.won=false;started=true;paused=false;$("overlay").classList.add("hidden");setPauseButton();last=performance.now();return}if(paused){paused=false;$("overlay").classList.add("hidden");setPauseButton();last=performance.now();return}begin()});
 function togglePause(){if(!started||world.won||world.lost)return;paused=!paused;setPauseButton();if(paused)showPanel("PAUSED","Take a breather, hero. Your progress is safe.","RESUME");else $("overlay").classList.add("hidden");last=performance.now()}
 $("pause").addEventListener("click",togglePause);
-$("sound").addEventListener("click",()=>{audioOn=!audioOn;$("sound").textContent=audioOn?"🔊 SOUND ON":"🔇 SOUND OFF";save();if(audioOn)beep()});
+$("sound").addEventListener("click",()=>{audioOn=!audioOn;$("sound").textContent=audioOn?(language==="ur"?"🔊 آواز آن":"🔊 SOUND ON"):(language==="ur"?"🔇 آواز بند":"🔇 SOUND OFF");save();if(audioOn)beep()});
+$("language-select").addEventListener("change",e=>applyLanguage(e.target.value));
 $("fullscreen").addEventListener("click",async()=>{try{if(!document.fullscreenElement)await $("stage").requestFullscreen();else await document.exitFullscreen()}catch(e){}});
 function action(k){return keys.has(k)||touch.has(k)}
 window.addEventListener("keydown",e=>{const k=e.key.toLowerCase();if(["arrowleft","arrowright","arrowup"," ","arrowdown"].includes(k))e.preventDefault();if(!keys.has(k)){if(k==="p"||k==="escape")togglePause();if(k==="r"&&started)begin();if(k==="enter"&&(!$("overlay").classList.contains("hidden")))$("play").click()}keys.add(k)});
@@ -82,5 +103,5 @@ for(const p of particles){ctx.globalAlpha=Math.max(0,p.life/34);ctx.shadowColor=
 ctx.fillStyle="#17365b99";ctx.font="900 12px Nunito, sans-serif";ctx.fillText(d.name.toUpperCase(),18,25);if(boss&&boss.alive){ctx.fillStyle="#17365b";ctx.font="900 11px Nunito, sans-serif";ctx.fillText("WORLD BOSS",W-142,25);rounded(W-142,34,124,10,5,"#ffffff99");rounded(W-140,36,120*(boss.hp/boss.maxHp),6,3,"#e74b69");}
 if(player.speed>0){ctx.fillStyle="#17365b";ctx.fillText("⚡ SPEED BOOST",18,45)}if(player.shield>0){ctx.fillStyle="#17365b";ctx.fillText("✚ SHIELD",18,45)}}
 function loop(now){const dt=Math.min(40,now-(last||now));last=now;if(!paused)update(dt);draw();requestAnimationFrame(loop)}
-$("sound").textContent=audioOn?"🔊 SOUND ON":"🔇 SOUND OFF";refreshWorldPicker();$("overlay").classList.remove("hidden");$("best-score").textContent=best;world={level:0,levelCoins:0,totalTime:0,score:0,health:3};player={x:55,y:405,w:34,h:48,face:1,ground:true,walk:0,inv:0,shield:0,speed:0};buildLevel(0);started=false;paused=false;setPauseButton();requestAnimationFrame(loop);
+$("sound").textContent=audioOn?"🔊 SOUND ON":"🔇 SOUND OFF";refreshWorldPicker();$("overlay").classList.remove("hidden");$("best-score").textContent=best;world={level:0,levelCoins:0,totalTime:0,score:0,health:3};player={x:55,y:405,w:34,h:48,face:1,ground:true,walk:0,inv:0,shield:0,speed:0};buildLevel(0);started=false;paused=false;setPauseButton();applyLanguage(language);requestAnimationFrame(loop);
 })();
