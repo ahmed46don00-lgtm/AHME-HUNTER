@@ -90,7 +90,20 @@ $("pause").addEventListener("click",togglePause);
 $("sound").addEventListener("click",()=>{audioOn=!audioOn;$("sound").textContent=audioOn?(language==="ur"?"🔊 آواز آن":"🔊 SOUND ON"):(language==="ur"?"🔇 آواز بند":"🔇 SOUND OFF");save();if(audioOn){beep();startMusic()}else stopMusic()});
 $("language-select").addEventListener("change",e=>applyLanguage(e.target.value));
 $("fullscreen").addEventListener("click",async()=>{try{if(!document.fullscreenElement)await $("stage").requestFullscreen();else await document.exitFullscreen()}catch(e){}});
-function action(k){return keys.has(k)||touch.has(k)}
+function action(k){
+if(keys.has(k)||touch.has(k))return true;
+const pads=navigator.getGamepads?navigator.getGamepads():[];
+for(const pad of pads){if(!pad||!pad.connected)continue;
+const axis=pad.axes||[],buttons=pad.buttons||[];
+const pressed=i=>!!(buttons[i]&&buttons[i].pressed);
+if((k==="a"||k==="arrowleft")&&((axis[0]||0)<-.35||pressed(14)))return true;
+if((k==="d"||k==="arrowright")&&((axis[0]||0)>.35||pressed(15)))return true;
+if((k===" "||k==="w"||k==="arrowup")&&(pressed(0)||pressed(12)))return true;
+if(k==="shift"&&(pressed(1)||pressed(2)||pressed(5)))return true;
+if((k==="p"||k==="escape")&&pressed(9))return true;
+}
+return false;
+}
 window.addEventListener("keydown",e=>{const k=e.key.toLowerCase();if(["arrowleft","arrowright","arrowup"," ","arrowdown"].includes(k))e.preventDefault();if(!keys.has(k)){if(k==="p"||k==="escape")togglePause();if(k==="r"&&started)begin();if(k==="enter"&&(!$("overlay").classList.contains("hidden")))$("play").click()}keys.add(k)});
 window.addEventListener("keyup",e=>keys.delete(e.key.toLowerCase()));window.addEventListener("blur",()=>{keys.clear();touch.clear();if(started&&!paused&&!world.won&&!world.lost)togglePause()});
 document.querySelectorAll("[data-key]").forEach(btn=>{const k=btn.dataset.key,down=e=>{e.preventDefault();touch.add(k);btn.setPointerCapture?.(e.pointerId)},up=e=>{e.preventDefault();touch.delete(k)};btn.addEventListener("pointerdown",down);btn.addEventListener("pointerup",up);btn.addEventListener("pointercancel",up);btn.addEventListener("lostpointercapture",up)});
