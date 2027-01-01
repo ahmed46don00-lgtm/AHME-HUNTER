@@ -2,17 +2,56 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Super Coin Adventure</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#101b3b">
+  <meta name="description" content="Play Super Coin Adventure, a colorful free platform game. Collect coins, bounce on monsters and reach the finish!">
+  <title>Super Coin Adventure — AHME HUNTER</title>
   <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
-  <main class="wrap">
-    <h1>🪙 Super Coin Adventure</h1>
-    <p class="help">Move: ← → or A / D &nbsp; Jump: Space / ↑ &nbsp; Collect coins and avoid enemies!</p>
-    <div class="hud"><span id="score">Coins: 0</span><span id="status">Reach the green flag!</span></div>
-    <canvas id="game" width="900" height="500" aria-label="Super Coin Adventure game"></canvas>
-    <button id="restart" type="button">Restart Game</button>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">✦</span><div><strong>AHME HUNTER</strong><small>ARCADE ORIGINAL</small></div></div>
+      <div class="top-tag">★ ADVENTURE MODE</div>
+    </header>
+    <section class="intro">
+      <div class="eyebrow">A LITTLE COURAGE. A LOT OF COINS.</div>
+      <h1>SUPER <span>COIN</span> ADVENTURE</h1>
+      <p>Run, jump, collect treasure and become the hero!</p>
+    </section>
+    <section class="game-shell">
+      <div class="hud">
+        <div class="stat"><span class="stat-icon">🪙</span><div><small>COINS</small><b id="score">0 / 18</b></div></div>
+        <div class="stat"><span class="stat-icon">❤️</span><div><small>HEALTH</small><b id="health">3</b></div></div>
+        <div class="stat"><span class="stat-icon">🏁</span><div><small>LEVEL</small><b id="level">1</b></div></div>
+        <div class="stat"><span class="stat-icon">⏱</span><div><small>TIME</small><b id="timer">00:00</b></div></div>
+      </div>
+      <div class="stage">
+        <canvas id="game" width="960" height="540" aria-label="Super Coin Adventure platform game"></canvas>
+        <div class="overlay" id="overlay">
+          <div class="panel">
+            <div class="panel-badge">✦ YOUR QUEST STARTS HERE ✦</div>
+            <h2 id="panel-title">Ready, Hero?</h2>
+            <p id="panel-copy">Collect coins, jump on monsters and reach the golden gate.</p>
+            <button id="play" class="primary">PLAY NOW <span>➜</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="game-footer">
+        <span>◈ TIP: Jump on monsters to defeat them!</span>
+        <button id="sound" class="sound-btn" aria-label="Toggle sound">🔊 SOUND ON</button>
+      </div>
+    </section>
+    <section class="controls">
+      <div><b>⌨ KEYBOARD</b><span>Move: A / D or ← →</span><span>Jump: W / ↑ / SPACE</span></div>
+      <div class="touch-note"><b>📱 TOUCH SCREEN</b><span>Use the buttons below to play on mobile.</span></div>
+    </section>
+    <div class="mobile-controls" aria-label="Touch controls">
+      <button data-key="left" aria-label="Move left">◀</button>
+      <button data-key="right" aria-label="Move right">▶</button>
+      <button data-key="jump" class="jump-btn" aria-label="Jump">JUMP</button>
+    </div>
+    <footer>MADE WITH ♥ FOR THE ADVENTURE · AHME HUNTER</footer>
   </main>
   <script src="src/game.js"></script>
 </body>
