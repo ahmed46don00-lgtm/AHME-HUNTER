@@ -96,10 +96,10 @@ const pads=navigator.getGamepads?navigator.getGamepads():[];
 for(const pad of pads){if(!pad||!pad.connected)continue;
 const axis=pad.axes||[],buttons=pad.buttons||[];
 const pressed=i=>!!(buttons[i]&&buttons[i].pressed);
-if((k==="a"||k==="arrowleft")&&((axis[0]||0)<-.35||pressed(14)))return true;
-if((k==="d"||k==="arrowright")&&((axis[0]||0)>.35||pressed(15)))return true;
-if((k===" "||k==="w"||k==="arrowup")&&(pressed(0)||pressed(12)))return true;
-if(k==="shift"&&(pressed(1)||pressed(2)||pressed(5)))return true;
+if((k==="a"||k==="arrowleft"||k==="left")&&((axis[0]||0)<-.35||pressed(14)))return true;
+if((k==="d"||k==="arrowright"||k==="right")&&((axis[0]||0)>.35||pressed(15)))return true;
+if((k===" "||k==="w"||k==="arrowup"||k==="jump")&&(pressed(0)||pressed(12)))return true;
+if((k==="shift"||k==="dash")&&(pressed(1)||pressed(2)||pressed(5)))return true;
 if((k==="p"||k==="escape")&&pressed(9))return true;
 }
 return false;
