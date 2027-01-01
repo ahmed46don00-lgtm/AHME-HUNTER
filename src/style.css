@@ -64,3 +64,7 @@ html[dir="rtl"] .app{text-align:initial}
 html[dir="rtl"] .intro,html[dir="rtl"] .about,html[dir="rtl"] .panel{text-align:center}
 html[dir="rtl"] .controls{direction:rtl}
 @media(max-width:600px){.top-actions{gap:5px}.language-picker{padding:5px}.language-picker select{max-width:72px;font-size:9px}}
+
+/* Neon City fourth-world atmosphere and bilingual controls. */
+.language-picker select{direction:ltr}
+html[dir="rtl"] .language-picker{direction:rtl}
