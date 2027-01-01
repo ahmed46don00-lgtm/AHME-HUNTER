@@ -18,9 +18,9 @@ Open `index.html` in a modern browser. There is no build step or dependency inst
 - Responsive canvas playfield and mobile touch controls
 - Time-scaled movement, jump buffering and coyote-time forgiveness
 - Coins, moving enemies, stomp attacks and two collectible power-ups
-- Three hearts, score, world progress and timer
-- Pause/resume, restart, fullscreen and sound toggle
-- Best score and sound preference saved locally on the player's device
+- Three hearts, live coin counter, total points, world progress and campaign timer
+- Pause/resume, restart, fullscreen and sound toggle (including keyboard shortcuts)
+- Best score, unlocked-world progress and sound preference saved locally on the player's device
 - Original canvas-drawn characters, scenery and effects; no third-party art assets
 
 ## Project structure
