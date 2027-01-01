@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101b3b">
+<meta name="color-scheme" content="dark">
 <meta name="description" content="Play Super Coin Adventure, a free original platform game by AHME HUNTER. Collect coins, defeat monsters, discover power-ups and beat three worlds.">
 <meta property="og:title" content="Super Coin Adventure — AHME HUNTER">
 <meta property="og:description" content="Three worlds. Hidden treasure. One brave hero. Play free in your browser.">
@@ -26,8 +27,9 @@
   <div class="stat"><span class="stat-icon">🌍</span><div><small>WORLD</small><b id="level">1 / 3</b></div></div>
   <div class="stat"><span class="stat-icon">⏱</span><div><small>TIME</small><b id="timer">00:00</b></div></div>
  </div>
+ <div class="world-progress" aria-label="World completion"><div class="progress-caption"><span>WORLD PROGRESS</span><b id="progress-label">0%</b></div><div class="progress-track" role="progressbar" aria-label="Current world progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="world-progress"></span></div></div>
  <div class="stage" id="stage">
-  <canvas id="game" width="960" height="540" aria-label="Super Coin Adventure gameplay. Use arrow keys or A and D to move, and Space or W to jump."></canvas>
+  <canvas id="game" width="960" height="540" aria-label="Super Coin Adventure gameplay. Use arrow keys or A and D to move, and Space or W to jump. Defeat the boss and reach the golden flag."></canvas>
   <div class="overlay" id="overlay"><div class="panel">
    <div class="launch-kicker"><span class="live-dot"></span> YOUR NEXT BIG ADVENTURE</div><div class="hero-emblem" aria-hidden="true">⚔️</div><div class="panel-badge">✦ AHME HUNTER ORIGINAL ✦</div><h2 id="panel-title">Ready, Hero?</h2>
    <p id="panel-copy">Collect the coins, stomp the monsters and reach the golden flag. You have three worlds to conquer!</p>
