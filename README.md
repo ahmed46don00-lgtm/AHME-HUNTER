@@ -14,8 +14,8 @@ Open `index.html` in a modern browser. There is no build step or dependency inst
 - Fullscreen: use the fullscreen button
 
 ## Current game features
-- Three handcrafted worlds: Sunny Hills, Crystal Caves and Sky Kingdom
-- English and Urdu interface toggle with saved language preference
+- Four handcrafted worlds: Sunny Hills, Crystal Caves, Sky Kingdom and Neon City
+- English and Urdu interface toggle with saved language preference, including translated world names and right-to-left layout
 - Responsive canvas playfield and mobile touch controls
 - Time-scaled movement, jump buffering and coyote-time forgiveness
 - Clear boss objectives, hit feedback, victory rewards and a final flag goal
