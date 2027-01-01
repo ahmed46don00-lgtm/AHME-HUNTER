@@ -24,11 +24,18 @@ Open `index.html` in a modern browser. There is no build step or dependency inst
 - Best score, unlocked-world progress and sound preference saved locally on the player's device
 - Original canvas-drawn characters, scenery and effects; no third-party art assets
 
+## Install and play offline
+The game is a Progressive Web App (PWA). On supported browsers, use the browser menu or install icon to add it to your home screen/desktop. After the first successful load, the app shell is cached for offline play. The game stores progress locally on the same device; it does not use an account or sync saves between devices.
+
 ## Project structure
 - `index.html` — page structure and game interface
 - `src/style.css` — responsive layout and visual styling
 - `src/game.js` — game loop, physics, levels, enemies, scoring, audio and saves
-- `assets/favicon.svg` — game icon
+- `assets/favicon.svg` — browser tab icon
+- `assets/app-icon.svg` — installable app icon
+- `manifest.webmanifest` — install metadata
+- `sw.js` — offline app-shell cache
+- `src/pwa.js` — service-worker registration
 
 ## Publishing and earning
 This repository is a static browser game. It can be hosted on GitHub Pages or another static host. Hosting does not automatically generate income. To earn, the game needs distribution, an audience, and approval/integration with a suitable game portal or advertising partner. Do not add ads or payment collection until the platform's rules, privacy requirements and account eligibility are understood. Never promise players cash prizes or collect personal data without a real, secure system and clear terms.
