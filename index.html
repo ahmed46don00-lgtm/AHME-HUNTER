@@ -26,18 +26,18 @@
 <main class="app">
 <header class="topbar">
  <a class="brand" href="./" aria-label="AHME HUNTER home"><span class="brand-icon">✦</span><span><strong>AHME HUNTER</strong><small>ORIGINAL ARCADE GAME</small></span></a>
- <div class="top-actions"><span class="top-tag">★ ADVENTURE MODE</span><button id="fullscreen" class="icon-btn" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button></div>
+ <div class="top-actions"><label class="language-picker" for="language-select"><span aria-hidden="true">🌐</span><select id="language-select" aria-label="Choose language"><option value="en">English</option><option value="ur">اردو</option></select></label><span class="top-tag">★ ADVENTURE MODE</span><button id="fullscreen" class="icon-btn" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button></div>
 </header>
 <section class="intro"><div class="eyebrow">THREE WORLDS. ONE BRAVE HERO.</div><h1>SUPER <span>COIN</span> ADVENTURE</h1><p>Run, jump, collect treasure and save the day!</p></section>
 <section class="game-shell" aria-label="Game area">
  <div class="hud">
-  <div class="stat"><span class="stat-icon">🪙</span><div><small>COINS</small><b id="score">0 / 0</b></div></div>
-  <div class="stat"><span class="stat-icon">🏆</span><div><small>POINTS</small><b id="points">0</b></div></div>
-  <div class="stat"><span class="stat-icon">❤️</span><div><small>HEALTH</small><b id="health">3</b></div></div>
-  <div class="stat"><span class="stat-icon">🌍</span><div><small>WORLD</small><b id="level">1 / 3</b></div></div>
-  <div class="stat"><span class="stat-icon">⏱</span><div><small>TIME</small><b id="timer">00:00</b></div></div>
+  <div class="stat"><span class="stat-icon">🪙</span><div><small data-i18n="coins">COINS</small><b id="score">0 / 0</b></div></div>
+  <div class="stat"><span class="stat-icon">🏆</span><div><small data-i18n="points">POINTS</small><b id="points">0</b></div></div>
+  <div class="stat"><span class="stat-icon">❤️</span><div><small data-i18n="health">HEALTH</small><b id="health">3</b></div></div>
+  <div class="stat"><span class="stat-icon">🌍</span><div><small data-i18n="world">WORLD</small><b id="level">1 / 3</b></div></div>
+  <div class="stat"><span class="stat-icon">⏱</span><div><small data-i18n="time">TIME</small><b id="timer">00:00</b></div></div>
  </div>
- <div class="world-progress" aria-label="World completion"><div class="progress-caption"><span>WORLD PROGRESS</span><b id="progress-label">0%</b></div><div class="progress-track" role="progressbar" aria-label="Current world progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="world-progress"></span></div></div>
+ <div class="world-progress" aria-label="World completion"><div class="progress-caption"><span data-i18n="worldProgress">WORLD PROGRESS</span><b id="progress-label">0%</b></div><div class="progress-track" role="progressbar" aria-label="Current world progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="world-progress"></span></div></div>
  <div class="stage" id="stage">
   <canvas id="game" width="960" height="540" aria-label="Super Coin Adventure gameplay. Use arrow keys or A and D to move, and Space or W to jump. Defeat the boss and reach the golden flag."></canvas>
   <div class="overlay" id="overlay"><div class="panel">
@@ -48,16 +48,16 @@
    <button id="play" class="primary">PLAY NOW <span>➜</span></button>
   </div></div>
  </div>
- <div class="game-footer"><span id="tip">◈ TIP: Jump on monsters to defeat them!</span><div class="footer-actions"><button id="pause" class="sound-btn" disabled>Ⅱ PAUSE</button><button id="sound" class="sound-btn" aria-label="Toggle sound">🔊 SOUND ON</button></div></div>
+ <div class="game-footer"><span id="tip">◈ TIP: Jump on monsters to defeat them!</span><div class="footer-actions"><button id="pause" class="sound-btn" disabled data-i18n="pause">Ⅱ PAUSE</button><button id="sound" class="sound-btn" aria-label="Toggle sound">🔊 SOUND ON</button></div></div>
 </section>
 <section class="controls">
- <div><b>⌨ KEYBOARD</b><span>Move: A / D or ← →</span><span>Jump: W / ↑ / SPACE</span><span>Pause: P · Restart: R</span><span>Choose an unlocked world before starting.</span></div>
- <div class="touch-note"><b>📱 TOUCH SCREEN</b><span>Use the on-screen buttons.</span><span>Tip: hold jump for a higher leap.</span></div>
+ <div><b data-i18n="keyboard">⌨ KEYBOARD</b><span data-i18n="move">Move: A / D or ← →</span><span data-i18n="jump">Jump: W / ↑ / SPACE</span><span data-i18n="pauseRestart">Pause: P · Restart: R</span><span data-i18n="chooseWorld">Choose an unlocked world before starting.</span></div>
+ <div class="touch-note"><b data-i18n="touch">📱 TOUCH SCREEN</b><span data-i18n="touchButtons">Use the on-screen buttons.</span><span data-i18n="jumpTip">Tip: hold jump for a higher leap.</span></div>
 </section>
 <div class="mobile-controls" aria-label="Touch controls">
  <button data-key="left" aria-label="Move left">◀</button><button data-key="right" aria-label="Move right">▶</button><button data-key="jump" class="jump-btn" aria-label="Jump">JUMP</button>
 </div>
-<section class="about"><h2>HOW TO PLAY</h2><p>Explore each world, collect every coin you can, bounce on monster heads and grab glowing power-ups. Reach the flag to unlock the next world. Your best score is saved on this device.</p></section>
+<section class="about"><h2 data-i18n="howToPlay">HOW TO PLAY</h2><p data-i18n="howToCopy">Explore each world, collect every coin you can, bounce on monster heads and grab glowing power-ups. Reach the flag to unlock the next world. Your best score is saved on this device.</p></section>
 <footer>MADE WITH ♥ FOR THE ADVENTURE · AHME HUNTER <span>· VERSION 2.0</span></footer>
 </main>
 <script src="src/pwa.js" defer></script>
