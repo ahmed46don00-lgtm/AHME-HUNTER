@@ -17,7 +17,8 @@ Open `index.html` in a modern browser. There is no build step or dependency inst
 - Three handcrafted worlds: Sunny Hills, Crystal Caves and Sky Kingdom
 - Responsive canvas playfield and mobile touch controls
 - Time-scaled movement, jump buffering and coyote-time forgiveness
-- Coins, moving enemies, stomp attacks and two collectible power-ups
+- Clear boss objectives, hit feedback, victory rewards and a final flag goal
+- Coins, moving enemies, stomp attacks, collectible power-ups and three escalating boss battles with health bars
 - Three hearts, live coin counter, total points, world progress and campaign timer
 - Pause/resume, restart, fullscreen and sound toggle (including keyboard shortcuts)
 - Best score, unlocked-world progress and sound preference saved locally on the player's device
