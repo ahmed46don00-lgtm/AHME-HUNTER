@@ -1,21 +1,46 @@
 # AHME HUNTER — Super Coin Adventure
 
-A colorful, original browser platform game made with HTML, CSS and JavaScript.
+An original, free-to-play browser platform game built with HTML, CSS and vanilla JavaScript.
 
-## Features
-- Smooth platform jumping and scrolling world
-- Collectible coins, moving monsters and stomp attacks
-- Three hearts, score, level and timer HUD
-- Sound effects with an on/off toggle
-- Keyboard and mobile touch controls
-- Restart and win/game-over screens
-
-## Play
-Open `index.html` in a modern browser. No installation or build step is required.
+## Play locally
+Open `index.html` in a modern browser. There is no build step or dependency installation.
 
 ## Controls
-- Move: Arrow keys or A/D
-- Jump: Space, Up Arrow or W
-- Mobile: use the on-screen arrow and jump buttons
+- Move: Arrow keys or A / D
+- Jump: Space, Up Arrow or W (hold briefly for a higher jump)
+- Pause / resume: P or the Pause button
+- Restart: R
+- Mobile: use the on-screen left, right and jump buttons
+- Fullscreen: use the fullscreen button
 
-Created for the AHME HUNTER game project.
+## Current game features
+- Three handcrafted worlds: Sunny Hills, Crystal Caves and Sky Kingdom
+- Responsive canvas playfield and mobile touch controls
+- Time-scaled movement, jump buffering and coyote-time forgiveness
+- Coins, moving enemies, stomp attacks and two collectible power-ups
+- Three hearts, score, world progress and timer
+- Pause/resume, restart, fullscreen and sound toggle
+- Best score and sound preference saved locally on the player's device
+- Original canvas-drawn characters, scenery and effects; no third-party art assets
+
+## Project structure
+- `index.html` — page structure and game interface
+- `src/style.css` — responsive layout and visual styling
+- `src/game.js` — game loop, physics, levels, enemies, scoring, audio and saves
+- `assets/favicon.svg` — game icon
+
+## Publishing and earning
+This repository is a static browser game. It can be hosted on GitHub Pages or another static host. Hosting does not automatically generate income. To earn, the game needs distribution, an audience, and approval/integration with a suitable game portal or advertising partner. Do not add ads or payment collection until the platform's rules, privacy requirements and account eligibility are understood. Never promise players cash prizes or collect personal data without a real, secure system and clear terms.
+
+## Quality checklist before public launch
+- Test current Chrome, Edge, Firefox and Safari.
+- Test keyboard, touch, small screens, landscape/portrait and fullscreen.
+- Test pause/resume, tab switching, sound permission and saved best score.
+- Play every world from start to finish; tune difficulty with real player feedback.
+- Add analytics only with appropriate disclosure and consent.
+- Confirm licences for any new fonts, music, sound or art added later.
+
+## Roadmap
+Potential next milestones: original music and sprite artwork, more enemy types, boss encounters, accessibility options, player testing, portal SDK integration and a verified public deployment.
+
+Created for AHME HUNTER.
