@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Super Coin Adventure — AHME HUNTER",
   "short_name": "Coin Adventure",
-  "description": "A free original arcade platform adventure. Collect treasure, defeat bosses and explore three worlds.",
+  "description": "A free original arcade platform adventure. Collect treasure, defeat bosses and explore eight worlds.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
